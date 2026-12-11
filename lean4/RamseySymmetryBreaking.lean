@@ -9,10 +9,6 @@ ORCID: 0009-0007-8910-797X
 Reference: Lemma 2 & Lemma 3 in arxiv_ramsey_r55_n43.tex
 -/
 
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Bool.Basic
-import Mathlib.Tactic.Ring
-
 namespace Vektor.Ramsey
 
 /-!
@@ -99,10 +95,10 @@ theorem orbit_canonical_coverage (c : ChordColoring) :
     left; dsimp [is_canonical_minimal]; right; right; left; rfl
   · -- ⟨true, false, false⟩ -> rota dos veces a ⟨false, false, true⟩
     right; right; dsimp [multiplier_action, is_canonical_minimal]; right; left; rfl
-  · -- ⟨true, false, true⟩ -> rota a ⟨false, true, true⟩
-    right; left; dsimp [multiplier_action, is_canonical_minimal]; right; right; left; rfl
-  · -- ⟨true, true, false⟩ -> rota dos veces a ⟨false, true, true⟩
+  · -- ⟨true, false, true⟩ -> rota dos veces a ⟨false, true, true⟩
     right; right; dsimp [multiplier_action, is_canonical_minimal]; right; right; left; rfl
+  · -- ⟨true, true, false⟩ -> rota a ⟨false, true, true⟩
+    right; left; dsimp [multiplier_action, is_canonical_minimal]; right; right; left; rfl
   · -- ⟨true, true, true⟩
     left; dsimp [is_canonical_minimal]; right; right; right; rfl
 
@@ -114,7 +110,7 @@ Por tanto, prohibir los 4 patrones no-minimales preserva la satisfacibilidad sin
 de generalidad.
 -/
 theorem symmetry_breaking_preserves_satisfiability (c : ChordColoring) :
-  ∃ (k : ℕ), k < 3 ∧ is_canonical_minimal (
+  ∃ (k : Nat), k < 3 ∧ is_canonical_minimal (
     match k with
     | 0 => c
     | 1 => multiplier_action c

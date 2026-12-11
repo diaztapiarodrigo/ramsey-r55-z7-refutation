@@ -1,6 +1,8 @@
 # Certified Refutation of (5,5,43)-Ramsey Graphs under Order-7 Automorphisms with a Unique Fixed Point
 
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](arxiv_ramsey_r55_n43.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23503014.svg)](https://doi.org/10.5281/zenodo.23503014)
+[![Verification CI](https://github.com/diaztapiarodrigo/ramsey-r55-z7-refutation/actions/workflows/verify.yml/badge.svg)](https://github.com/diaztapiarodrigo/ramsey-r55-z7-refutation/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Verification](https://img.shields.io/badge/DRAT--trim-Certified%20UNSAT-brightgreen.svg)](#reproducibility--verification)
 [![Leaves](https://img.shields.io/badge/Cubes-237%20Disjoint-orange.svg)](#partition-structure)
@@ -31,6 +33,8 @@ In this work, we analyze hypothetical $(5,5,43)$-graphs admitting a cyclic autom
 ├── ramsey_cubes_237.icnf               # The 237 certified disjoint partition cubes
 ├── manifest_ramsey_complete_237_leaves.json  # Cryptographic manifest of all 237 certified leaves
 ├── run_all_verifications.py           # One-command audit runner
+├── core/                               # Clean-room Z7 CNF encoder
+│   └── frontier_encoders.py            # RamseyZ7Instance + sound symmetry breaking
 ├── docs/                               # LaTeX sources and markdown preprint
 │   ├── arxiv_ramsey_r55_n43.tex
 │   └── arxiv_ramsey_r55_n43.md
@@ -81,6 +85,13 @@ To re-check proof traces with the official `drat-trim` binary inside Docker:
 python scripts/reverify_drat_traces.py
 ```
 
+### 4. Formal Verification in Lean 4 (Zero Mathlib Dependencies)
+Both analytical lemmas compile directly with Lean 4 (`v4.36.0+`, `0 sorry`):
+```bash
+lean lean4/RamseyDegreeRigidity.lean
+lean lean4/RamseySymmetryBreaking.lean
+```
+
 ---
 
 ## 📜 Citation
@@ -91,6 +102,8 @@ python scripts/reverify_drat_traces.py
   author={D{\'i}az Tapia, Rodrigo},
   year={2026},
   month={October},
+  doi={10.5281/zenodo.23503014},
+  url={https://zenodo.org/records/23503014},
   note={Preprint and auditable code repository: \url{https://github.com/diaztapiarodrigo/ramsey-r55-z7-refutation}}
 }
 ```

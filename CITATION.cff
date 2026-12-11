@@ -8,6 +8,7 @@ authors:
     email: "diaztapiarodrigo@gmail.com"
 title: "On the Non-Existence of (5,5,43)-Ramsey Graphs under Order-7 Automorphisms with a Unique Fixed Point: A Certified Cube-and-Conquer Refutation"
 version: "1.0.0"
+doi: "10.5281/zenodo.23503014"
 date-released: 2026-10-19
 url: "https://github.com/diaztapiarodrigo/ramsey-r55-z7-refutation"
 repository-code: "https://github.com/diaztapiarodrigo/ramsey-r55-z7-refutation"
@@ -30,5 +31,6 @@ preferred-citation:
       given-names: "Rodrigo"
   title: "On the Non-Existence of (5,5,43)-Ramsey Graphs under Order-7 Automorphisms with a Unique Fixed Point: A Certified Cube-and-Conquer Refutation"
   journal: "arXiv preprint"
+  doi: "10.5281/zenodo.23503014"
   year: 2026
   month: 10

@@ -9,11 +9,6 @@ ORCID: 0009-0007-8910-797X
 Reference: On the Non-Existence of (5,5,43)-Ramsey Graphs (arXiv:2610.XXXXX)
 -/
 
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Int.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-
 namespace Vektor.Ramsey
 
 /-!
@@ -21,13 +16,13 @@ namespace Vektor.Ramsey
 -/
 
 /-- Classical Ramsey Number R(4,5) = 25 (McKay & Radziszowski 1995) -/
-def R45 : ℕ := 25
+def R45 : Nat := 25
 
 /-- Classical Ramsey Number R(3,5) = 14 (Greenwood & Gleason 1955) -/
-def R35 : ℕ := 14
+def R35 : Nat := 14
 
 /-- The hypothesized order of the target Ramsey graph -/
-def targetOrder : ℕ := 43
+def targetOrder : Nat := 43
 
 /-!
 ## Section 2: Universal Neighborhood Degree Bounds
@@ -37,7 +32,7 @@ def targetOrder : ℕ := 43
 En cualquier grafo libre de K₅ rojo y libre de I₅ azul en 43 vértices,
 el grado rojo de cualquier vértice está estrictamente acotado entre 18 y 24.
 -/
-theorem ramsey_degree_bounds (d_red d_blue : ℕ)
+theorem ramsey_degree_bounds (d_red d_blue : Nat)
   (h_sum : 1 + d_red + d_blue = targetOrder)
   (h_red_upper : d_red < R45)
   (h_blue_upper : d_blue < R45) :
@@ -63,7 +58,7 @@ Si un vértice fijo v₀ en un grafo (5,5,43) se conecta a k órbitas de longitu
 en rojo, entonces 18 ≤ 7 * k ≤ 24, cuya única solución entera es k = 3.
 Por lo tanto, deg_red(v₀) = 21 y deg_blue(v₀) = 21 de forma incondicional.
 -/
-theorem fixed_vertex_degree_rigidity (k : ℕ)
+theorem fixed_vertex_degree_rigidity (k : Nat)
   (h_bounds : 18 ≤ 7 * k ∧ 7 * k ≤ 24) :
   k = 3 ∧ 7 * k = 21 := by
   rcases h_bounds with ⟨h_lower, h_upper⟩
@@ -78,7 +73,7 @@ theorem fixed_vertex_degree_rigidity (k : ℕ)
 Corolario: No existe ninguna partición donde el vértice fijo tenga un grado rojo
 distinto de 21 hacia las órbitas de orden 7.
 -/
-theorem no_other_degree_possible (k : ℕ) (h_k : k ≠ 3) :
+theorem no_other_degree_possible (k : Nat) (h_k : k ≠ 3) :
   ¬ (18 ≤ 7 * k ∧ 7 * k ≤ 24) := by
   intro h_contra
   have h_eq : k = 3 := (fixed_vertex_degree_rigidity k h_contra).1
@@ -93,7 +88,7 @@ Para cualquier primo p ≥ 25 (e.g. 29, 31, 37, 41):
 Si existe al menos un vértice fijo (f ≥ 1), la órbita de tamaño p conectada
 a él debería inducir un (4,5)-grafo de tamaño p, lo cual es imposible porque p ≥ R(4,5).
 -/
-theorem prime_ge_25_impossible (p : ℕ) (hp : p ≥ R45) (f : ℕ) (hf : f ≥ 1) :
+theorem prime_ge_25_impossible (p : Nat) (hp : p ≥ R45) (_f : Nat) (_hf : _f ≥ 1) :
   p > R45 - 1 := by
   dsimp [R45] at hp ⊢
   omega
@@ -109,7 +104,7 @@ El conjunto de puntos fijos F se particiona en F_red (un (3,5)-grafo)
 y F_blue (un (5,3)-grafo).
 Por tanto, |F| = |F_red| + |F_blue| ≤ (R(3,5) - 1) + (R(5,3) - 1) = 13 + 13 = 26.
 -/
-theorem fixed_points_upper_bound (f_red f_blue : ℕ)
+theorem fixed_points_upper_bound (f_red f_blue : Nat)
   (h_f_red : f_red < R35)
   (h_f_blue : f_blue < R35) :
   f_red + f_blue ≤ 26 := by
@@ -120,8 +115,8 @@ theorem fixed_points_upper_bound (f_red f_blue : ℕ)
 Corolario: Cualquier partición de 43 con f > 26 es analíticamente imposible
 para cualquier primo p ≥ 5.
 -/
-theorem partition_with_f_gt_26_impossible (f : ℕ) (hf : f > 26) :
-  ¬ ∃ (f_red f_blue : ℕ), f_red + f_blue = f ∧ f_red < R35 ∧ f_blue < R35 := by
+theorem partition_with_f_gt_26_impossible (f : Nat) (hf : f > 26) :
+  ¬ ∃ (f_red f_blue : Nat), f_red + f_blue = f ∧ f_red < R35 ∧ f_blue < R35 := by
   intro ⟨f_r, f_b, h_sum, hr, hb⟩
   have h_le : f_r + f_b ≤ 26 := fixed_points_upper_bound f_r f_b hr hb
   rw [h_sum] at h_le
